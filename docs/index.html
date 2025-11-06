@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Home</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Home</h1>
+
+    
+
+
+
+    
+
+
+    <h3> </h3>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    <section>
+        <article><h1>🃏 @fizzwiz/mockchain</h1>
+<p><strong>A mockable Promise for testing asynchronous operations in distributed systems.</strong></p>
+<p><code>MockChain</code> is a lightweight, fully mockable <code>Promise</code> subclass that allows you to <strong>test asynchronous communication</strong> among peers, servers, or browser clients.
+Each async operation can be wrapped in a <code>MockChain</code>, giving you full control over its resolution or rejection in tests.</p>
+<p>🔗 Visit the blog: <a href="https://mockchain.blog.fizzwiz.cloud"><strong>mockchain.blog.fizzwiz.cloud</strong></a></p>
+<hr>
+<h2>✨ Features</h2>
+<ul>
+<li><strong>Mockable Promises:</strong> Wrap any asynchronous operation and control its outcome.</li>
+<li><strong>Configurable auto-start:</strong> Pass <code>autoStart = false</code> to delay execution until <code>.mock()</code> or <code>.fail()</code> is manually invoked.</li>
+<li><strong>Delayed resolution/rejection:</strong> Use <code>mockAfter</code> and <code>failAfter</code> to simulate network latency.</li>
+<li><strong>Factory methods:</strong> Conveniently wrap fetch requests, WebSocket messages, or any event emitter.</li>
+<li><strong>Chainable:</strong> Preserves native Promise chaining while remaining mockable.</li>
+<li><strong>Root access:</strong> Use <code>.root</code> to access the first node in a chain.</li>
+<li><strong>Parent navigation:</strong> Access the previous node via <code>.parent</code>.</li>
+</ul>
+<hr>
+<h2>📦 Installation</h2>
+<pre class="prettyprint source lang-bash"><code>npm install @fizzwiz/mockchain
+</code></pre>
+<h3>Browser (via CDN)</h3>
+<pre class="prettyprint source lang-html"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@fizzwiz/mockchain/dist/mockchain.bundle.js&quot;>&lt;/script>
+&lt;script>
+  const { MockChain } = window.mockchain;
+&lt;/script>
+</code></pre>
+<p>The global <code>mockchain</code> object exposes all classes.</p>
+<hr>
+<h2>🚀 Quick Start</h2>
+<pre class="prettyprint source lang-javascript"><code>import { MockChain } from '@fizzwiz/mockchain';
+
+// Implement a mockable async-like method
+function doFetch(url, autoStart = true) {
+  const chain = MockChain.from(fetch(url), autoStart)
+    .then(res => res.json());
+  return chain;
+}
+
+// Test the method in isolation
+const chain = doFetch(undefined, false); // get a non-auto-start chain
+chain.root.mock(new Response(JSON.stringify({ ok: true }))); // trigger the chain manually
+const result = await chain; // the final resolved value
+console.log(result); // -> { ok: true }
+</code></pre>
+<hr>
+<h2>📘 API</h2>
+<h3>Class: <code>MockChain</code></h3>
+<h4>Instance Methods</h4>
+<ul>
+<li><code>mock(value)</code> — force resolve with <code>value</code>.</li>
+<li><code>fail(error)</code> — force reject with <code>error</code>.</li>
+<li><code>mockAfter(ms, value)</code> — resolve after a delay.</li>
+<li><code>failAfter(ms, error)</code> — reject after a delay.</li>
+<li>Standard <code>then</code>, <code>catch</code>, and <code>finally</code> methods are overridden to preserve mockability.</li>
+<li><code>.root</code> — reference the top-level node of the chain.</li>
+<li><code>.parent</code> — reference the previous node in the chain.</li>
+</ul>
+<h4>Static Methods</h4>
+<ul>
+<li><code>resolve(value)</code> — create a resolved MockChain.</li>
+<li><code>reject(reason)</code> — create a rejected MockChain.</li>
+<li><code>from(valueOrPromise, autoStart = true, parent = null)</code> — convert any Promise or value into a MockChain.</li>
+<li><code>fromResponse(url, opts, autoStart = true)</code> — wrap a fetch request.</li>
+<li><code>fromMessage(ws, isMessage?, attach = false, autoStart = true)</code> — wrap WebSocket messages.</li>
+<li><code>fromEvent(emitter, eventName, isEvent?, attach = false, autoStart = true)</code> — wrap any Node.js or browser event.</li>
+</ul>
+<p>💡 <strong>Note:</strong>
+All static constructors support the <code>autoStart</code> flag:</p>
+<ul>
+<li>When <code>autoStart = true</code>, the executor runs immediately (like a normal Promise).</li>
+<li>When <code>autoStart = false</code>, execution is deferred until <code>.mock()</code> or <code>.fail()</code> is called.</li>
+<li><code>fromResponse</code> → <code>.mock()</code> expects a <code>Response</code> object.</li>
+<li><code>fromMessage</code>, <code>fromEvent</code> → <code>.mock()</code> expects the emitted event argument(s).</li>
+</ul>
+<hr>
+<h2>🥪 Example Use Cases</h2>
+<ul>
+<li>Testing distributed node communication and behavior in isolation — without a live network.</li>
+<li>Simulating server or WebSocket responses in browser-based peers.</li>
+<li>Mocking event-driven behaviors during development or CI runs.</li>
+<li>Controlling intermediate steps in promise chains using <code>.parent</code> or <code>.root</code>.</li>
+<li>Debugging async flows built from extemporaneous arrow functions rather than dedicated functions.</li>
+</ul>
+<hr>
+<h2>📝 Contributing</h2>
+<p>Contributions, ideas, and feedback are welcome!
+Please open an issue or pull request on <a href="https://github.com/fizzwiz/mockchain">GitHub</a>.</p>
+<hr>
+<h2>📄 License</h2>
+<p>MIT © <a href="https://github.com/fizzwiz">fizzwiz</a>
+🔗 <a href="https://mockchain.blog.fizzwiz.cloud">mockchain.blog.fizzwiz.cloud</a></p></article>
+    </section>
+
+
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="MockChain.html">MockChain</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.2</a> on Thu Nov 06 2025 13:48:42 GMT+0100 (Ora standard dell’Europa centrale)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

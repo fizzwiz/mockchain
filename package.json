@@ -1,0 +1,60 @@
+
+{
+  "name": "@fizzwiz/mockchain",
+  "version": "0.0.0-0",
+  "description": "A mockable Promise library for easily testing asynchronous operations in isolation.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fizzwiz/mockchain.git"
+  },
+  "keywords": [
+    "mock",
+    "promise",
+    "async",
+    "testing",
+    "mockable",
+    "chain",
+    "distributed"
+  ],
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "license": "MIT",
+  "author": "Roberto Venditti <err3vi@gmail.com>",
+  "files": [
+    "README.md",
+    "src/main/",
+    "dist/mockchain.bundle.js"
+  ],
+  "type": "module",
+  "main": "./src/main/index.js",
+  "exports": {
+    ".": "./src/main/index.js"
+  },
+  "scripts": {
+    "test": "mocha --recursive ./src/test",
+    "doc": "jsdoc -r -c ./jsdoc.json",
+    "build": "webpack --mode production"
+  },
+  "bugs": {
+    "url": "https://github.com/fizzwiz/mockchain/issues"
+  },
+  "homepage": "https://github.com/fizzwiz/mockchain#readme",
+  "directories": {
+    "doc": "docs",
+    "test": "src/test"
+  },
+  "sideEffects": false,
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.22.5",
+    "@babel/core": "^7.22.5",
+    "@babel/preset-env": "^7.22.5",
+    "assert": "2.0.0",
+    "babel-loader": "^9.1.2",
+    "mocha": "^10.2.0",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
